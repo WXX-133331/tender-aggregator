@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    font-family: 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 90% -10%, rgba(164, 126, 59, 0.08), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(181, 53, 27, 0.05), transparent 60%),
+      #F4EFE6;
+    background-attachment: fixed;
+  }
+
+  /* 整体颗粒纹理（编辑纸感） */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(rgba(20, 20, 20, 0.05) 1px, transparent 1px);
+    background-size: 4px 4px;
+    opacity: 0.5;
+    mix-blend-mode: multiply;
+  }
+
+  ::selection {
+    background: #B5351B;
+    color: #F4EFE6;
+  }
+
+  /* 自定义滚动条 */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(20,20,20,0.15); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(20,20,20,0.3); }
+}
+
+@layer components {
+  .text-display {
+    font-family: 'Noto Serif SC', 'Source Han Serif SC', Georgia, serif;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+  .text-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #A47E3B;
+  }
+  .hairline {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(20,20,20,0.18), transparent);
+  }
+  .hairline-y {
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(20,20,20,0.15), transparent);
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 text-sm border border-ink-900/30 text-ink-900 hover:bg-vermilion-500 hover:border-vermilion-500 hover:text-paper-100 transition-colors duration-200;
+    font-family: 'Noto Serif SC', serif;
+    letter-spacing: 0.05em;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 text-xs border border-ink-900/20 bg-paper-50/60 text-ink-700 hover:border-vermilion-500 hover:text-vermilion-500 cursor-pointer select-none transition-colors;
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+  .chip-active {
+    @apply bg-ink-900 text-paper-50 border-ink-900 hover:bg-vermilion-500 hover:border-vermilion-500 hover:text-paper-50;
+  }
+  .card-paper {
+    @apply bg-paper-50/80 border border-ink-900/10;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.6) inset,
+      0 30px 60px -30px rgba(20,20,20,0.15);
+  }
+  .stat-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .led {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    display: inline-block;
+    background: #5B7A60;
+    box-shadow: 0 0 0 0 rgba(91,122,96,0.6);
+    animation: ledPulse 2.4s ease-in-out infinite;
+  }
+  .led-off {
+    background: #8A6B3B;
+    box-shadow: none;
+    animation: none;
+  }
+  .led-fail {
+    background: #B5351B;
+    box-shadow: 0 0 0 0 rgba(181,53,27,0.6);
+  }
+  @keyframes ledPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(91,122,96,0.55); }
+    50%      { box-shadow: 0 0 0 6px rgba(91,122,96,0); }
+  }
+  .region-bar {
+    height: 4px;
+    background: rgba(20,20,20,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .region-bar > span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: linear-gradient(to right, #0E0E10, #B5351B);
+    transition: width 0.6s ease;
+  }
+  .tag-kw {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 11px;
+    padding: 1px 6px;
+    background: rgba(181, 53, 27, 0.08);
+    color: #9A2A14;
+    border-left: 2px solid #B5351B;
+  }
+}
